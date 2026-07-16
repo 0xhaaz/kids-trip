@@ -1,0 +1,51 @@
+{
+  "tjs": {
+    "title": "Trader Joe's run",
+    "links": [
+      {"label": "TJ's Wolf Rd (map)", "url": "https://www.google.com/maps/search/?api=1&query=Trader+Joe%27s+Wolf+Road+Albany+NY"},
+      {"label": "TJ's Glenmont (map)", "url": "https://www.google.com/maps/search/?api=1&query=Trader+Joe%27s+Glenmont+NY"}
+    ],
+    "checklist": "tjs"
+  },
+  "breakfast": {
+    "title": "Breakfast options",
+    "links": [
+      {"label": "Iron Gate Cafe (map)", "url": "https://maps.app.goo.gl/Lf5sWc6DAuJh5Z3B7"},
+      {"label": "Son of Egg (map)", "url": "https://www.google.com/maps/search/?api=1&query=Son+of+Egg+Albany+NY"}
+    ]
+  },
+  "packing": {
+    "title": "Pack for camping (2h)",
+    "checklist": "packing"
+  },
+  "camping": {
+    "title": "Camping — Lake George Wild Forest",
+    "warnings": [
+      "Camping is only allowed at the designated campsites or more than 500 feet from roads.",
+      "Camping and fires are only permitted at designated sites."
+    ],
+    "links": [
+      {"label": "DEC: Lake George Wild Forest", "url": "https://dec.ny.gov/places/lake-george-wild-forest"},
+      {"label": "Wideview map (PDF)", "url": "https://extapps.dec.ny.gov/docs/lands_forests_pdf/maplgwfeast.pdf"},
+      {"label": "DEC interactive map", "url": "https://gisservices.dec.ny.gov/gis/dil/"}
+    ],
+    "canoe": [
+      {"name": "Kayak Lake George (Lake George Village — on route, I-87 exit 21)", "phone": "518-302-6005", "url": "https://kayaklakegeorge.com/"},
+      {"name": "Huletts Landing Marina (east side, north of Rte 149 turnoff)", "phone": "518-499-0801", "url": "https://www.hulettslandingmarina.com/"}
+    ]
+  },
+  "drivein": {
+    "title": "Hi-Way Drive-In",
+    "note": "Open Wed-Sun. Lineup below comes from this event's description - edit the event to update showtimes.",
+    "links": [
+      {"label": "hiwaydriveinny.com", "url": "https://hiwaydriveinny.com/"},
+      {"label": "Hi-Way Drive-In (map)", "url": "https://www.google.com/maps/search/?api=1&query=Hi-Way+Drive-In+Coxsackie+NY"}
+    ]
+  },
+  "flight": {
+    "title": "Flight",
+    "links": [
+      {"label": "Southwest flight status", "url": "https://www.southwest.com/air/flight-status/"}
+    ]
+  }
+}

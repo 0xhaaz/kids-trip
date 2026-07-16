@@ -1,0 +1,62 @@
+{
+  "packing": {
+    "Gear": [
+      {"id": "g1", "label": "Double sleeping pad"},
+      {"id": "g2", "label": "Sleeping pads x2"},
+      {"id": "g3", "label": "Sleeping bags x2"},
+      {"id": "g4", "label": "Tents x2"},
+      {"id": "g5", "label": "Binos"},
+      {"id": "g6", "label": "Lighters x2"},
+      {"id": "g7", "label": "Chairs x2"},
+      {"id": "g8", "label": "Hammock"},
+      {"id": "g9", "label": "Toilet paper"},
+      {"id": "g10", "label": "Trash bags"}
+    ],
+    "Dogs": [
+      {"id": "d1", "label": "Dog crates x2"},
+      {"id": "d2", "label": "Dog food"},
+      {"id": "d3", "label": "Pupsicles"},
+      {"id": "d4", "label": "Dog chews"},
+      {"id": "d5", "label": "Longlines x2"},
+      {"id": "d6", "label": "Dog ground screw"},
+      {"id": "d7", "label": "Dog bowls x3-4 (food + water)"}
+    ],
+    "Kids each": [
+      {"id": "k1", "label": "Undies x3"},
+      {"id": "k2", "label": "Bathing suits"},
+      {"id": "k3", "label": "Sweatshirt"},
+      {"id": "k4", "label": "Sweatpants"},
+      {"id": "k5", "label": "Water shoes"},
+      {"id": "k6", "label": "Hiking shoes"},
+      {"id": "k7", "label": "Notebook or book"}
+    ],
+    "Cook": [
+      {"id": "c1", "label": "Yeti"},
+      {"id": "c2", "label": "Cold packs"},
+      {"id": "c3", "label": "Cast iron"},
+      {"id": "c4", "label": "Spatula"},
+      {"id": "c5", "label": "Sponge"},
+      {"id": "c6", "label": "Soap"}
+    ]
+  },
+  "tjs": {
+    "Yeti (cold)": [
+      {"id": "t1", "label": "Bacon"},
+      {"id": "t2", "label": "Hotdogs"},
+      {"id": "t3", "label": "Burger patties"},
+      {"id": "t4", "label": "Eggs"},
+      {"id": "t5", "label": "Cheese"},
+      {"id": "t6", "label": "Cold cuts"},
+      {"id": "t7", "label": "Chocolate"},
+      {"id": "t8", "label": "Marshmallows"}
+    ],
+    "Out of cooler": [
+      {"id": "o1", "label": "Fruit"},
+      {"id": "o2", "label": "Buns"},
+      {"id": "o3", "label": "Bread"},
+      {"id": "o4", "label": "Chips"},
+      {"id": "o5", "label": "Graham crackers"},
+      {"id": "o6", "label": "Snacks"}
+    ]
+  }
+}

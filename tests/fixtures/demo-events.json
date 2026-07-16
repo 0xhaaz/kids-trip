@@ -1,0 +1,8 @@
+[
+  {"id": "f1", "summary": "Flight arrives ALB 9:15 AM", "description": "#trip:flight", "start": {"dateTime": "2026-07-20T06:30:00-04:00"}, "end": {"dateTime": "2026-07-20T09:15:00-04:00"}},
+  {"id": "b1", "summary": "Breakfast", "description": "#trip:breakfast", "start": {"dateTime": "2026-07-20T10:00:00-04:00"}, "end": {"dateTime": "2026-07-20T11:00:00-04:00"}},
+  {"id": "t1", "summary": "Trader Joe's run", "description": "#trip:tjs", "start": {"dateTime": "2026-07-20T11:30:00-04:00"}, "end": {"dateTime": "2026-07-20T12:30:00-04:00"}},
+  {"id": "p1", "summary": "Pack for camping", "description": "#trip:packing", "start": {"dateTime": "2026-07-21T14:00:00-04:00"}, "end": {"dateTime": "2026-07-21T16:00:00-04:00"}},
+  {"id": "c1", "summary": "Camping - Shelving Rock", "description": "#trip:camping", "start": {"date": "2026-07-22"}, "end": {"date": "2026-07-25"}},
+  {"id": "m1", "summary": "Hi-Way Drive-In", "description": "Moana 9pm / Toy Story 5 11pm (check site)\n#trip:drivein", "start": {"dateTime": "2026-07-25T21:00:00-04:00"}, "end": {"dateTime": "2026-07-26T01:00:00-04:00"}}
+]
