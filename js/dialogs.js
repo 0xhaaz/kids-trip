@@ -69,6 +69,6 @@ export function flashError(msg) {
   p.className = "warn-banner";
   p.setAttribute("role", "alert");
   p.textContent = `⚠ ${msg}`;
-  document.getElementById("view").prepend(p);
+  (document.getElementById("flash-root") ?? document.getElementById("view")).prepend(p);
   setTimeout(() => p.remove(), 6000);
 }
