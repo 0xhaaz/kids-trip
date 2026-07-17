@@ -1,3 +1,5 @@
+import { eventDayNY } from "./gcal-core.js";
+
 const root = () => document.getElementById("dialog-root");
 
 const fmtDay = (d) =>
@@ -11,14 +13,15 @@ function show(dialog) {
 }
 
 export function openMoveDialog(event, days, onPick) {
+  const currentDay = eventDayNY(event);
   const dialog = document.createElement("dialog");
   dialog.setAttribute("aria-labelledby", "move-title");
   dialog.innerHTML = `
     <h2 id="move-title">Move: </h2>
     <form method="dialog">
-      <label>To day
+      <label>Move to
         <select name="day">
-          ${days.map((d) => `<option value="${d}">${fmtDay(d)}</option>`).join("")}
+          ${days.map((d) => `<option value="${d}"${d === currentDay ? " selected" : ""}>${fmtDay(d)}${d === currentDay ? " — current day" : ""}</option>`).join("")}
         </select>
       </label>
       <button value="ok">Move</button>
@@ -43,7 +46,7 @@ export function openAddDialog(days, onSubmit) {
           ${days.map((d) => `<option value="${d}">${fmtDay(d)}</option>`).join("")}
         </select>
       </label>
-      <label>Time (blank = all day) <input name="time" type="time"></label>
+      <label>Time (leave empty for all day) <input name="time" type="time"></label>
       <label>Maps link (optional) <input name="maps" type="url"></label>
       <label>Notes (optional) <input name="notes"></label>
       <button value="ok">Add</button>
@@ -68,7 +71,12 @@ export function flashError(msg) {
   const p = document.createElement("p");
   p.className = "warn-banner";
   p.setAttribute("role", "alert");
-  p.textContent = `⚠ ${msg}`;
-  document.getElementById("view").prepend(p);
-  setTimeout(() => p.remove(), 6000);
+  p.textContent = `⚠︎ ${msg} `;
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.textContent = "close";
+  closeBtn.setAttribute("aria-label", "dismiss this message");
+  closeBtn.addEventListener("click", () => p.remove());
+  p.append(closeBtn);
+  (document.getElementById("flash-root") ?? document.getElementById("view")).prepend(p);
 }

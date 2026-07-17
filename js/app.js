@@ -7,6 +7,21 @@ import { openMoveDialog, openAddDialog, flashError } from "./dialogs.js";
 
 const DEMO = new URLSearchParams(location.search).has("demo");
 
+const fmtDayShort = (dateStr) =>
+  new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric",
+  }).format(new Date(`${dateStr}T12:00:00-04:00`));
+
+// Status writes replace content, never stack — one short plain confirmation at a time.
+function setStatus(msg) {
+  const status = document.getElementById("status");
+  if (status) status.textContent = msg;
+}
+
+function focusDay(dateStr) {
+  document.querySelector(`[data-date="${dateStr}"] h2`)?.focus();
+}
+
 async function fetchJSON(path, fallback) {
   try {
     const r = await fetch(path);
@@ -27,10 +42,20 @@ const state = {
   events: [],
 };
 
+const newestAsOf = () =>
+  Math.max(0, ...Object.values(state.weatherByDay).map((w) => (w?.asOf ? Date.parse(w.asOf) : 0)));
+
 const handlers = {
   onToggleView: (v) => { state.view = v; paint(); },
-  onSignIn: () => { if (!CONFIG.googleClientId) { flashError("sign-in isn't configured yet — finish the Google Cloud setup in the README"); return; } gcal.signIn(); },
-  onRefresh: async () => { clearWeatherMemo(); await loadWeather(true); paint(); },
+  onSignIn: () => { if (!CONFIG.googleClientId) { flashError("Sign-in isn't set up yet — ask Jazmin."); return; } gcal.signIn(); },
+  onRefresh: async () => {
+    const before = newestAsOf();
+    clearWeatherMemo();
+    await loadWeather(true);
+    paint();
+    const changed = newestAsOf() > before;
+    setStatus(changed ? "Weather updated" : "Weather couldn't update. Try again soon.");
+  },
   onMove: (ev) => openMoveDialog(ev, state.days, doMove),
   onDrop: (id, dateStr) => {
     const ev = state.events.find((e) => e.id === id);
@@ -50,12 +75,14 @@ async function doMove(ev, dateStr) {
     try { await gcal.moveEvent(ev, dateStr); }
     catch { flashError("move didn't save — try again"); return; }
     try { await loadEvents(); }
-    catch { flashError("saved — refresh to see it"); }
+    catch { flashError("Saved. Reload the page to see it."); return; }
   } else {
     ev.start = ev.start.date ? { date: dateStr } : { dateTime: `${dateStr}${ev.start.dateTime.slice(10)}` };
     state.eventsByDay = groupEventsByDay(state.events, state.days);
   }
   paint();
+  setStatus(`Moved to ${fmtDayShort(dateStr)}`);
+  focusDay(dateStr);
 }
 
 async function doAdd(fields) {
@@ -63,7 +90,7 @@ async function doAdd(fields) {
     try { await gcal.createEvent(fields); }
     catch { flashError("add didn't save — try again"); return; }
     try { await loadEvents(); }
-    catch { flashError("saved — refresh to see it"); }
+    catch { flashError("Saved. Reload the page to see it."); return; }
   } else {
     const description = [fields.notes, fields.mapsUrl].filter(Boolean).join("\n");
     const start = fields.time ? { dateTime: `${fields.dateStr}T${fields.time}:00-04:00` } : { date: fields.dateStr };
@@ -72,6 +99,8 @@ async function doAdd(fields) {
     state.eventsByDay = groupEventsByDay(state.events, state.days);
   }
   paint();
+  setStatus("Added");
+  focusDay(fields.dateStr);
 }
 
 async function loadEvents() {
@@ -86,7 +115,7 @@ async function loadWeather(force = false) {
   await Promise.all(state.days.map(async (d) => {
     // loadDayWeather never rejects by contract; the catch is belt-and-braces so one day can't stall paint
     state.weatherByDay[d] = await loadDayWeather(d, { force }).catch(
-      () => ({ temps: null, air: null, pollen: null, alerts: [], asOf: null, stale: true }),
+      () => ({ temps: null, air: null, alerts: [], asOf: null, stale: true }),
     );
   }));
 }
@@ -95,6 +124,8 @@ function paint() { renderApp(state, handlers); }
 
 document.getElementById("btn-day").addEventListener("click", () => handlers.onToggleView("day"));
 document.getElementById("btn-week").addEventListener("click", () => handlers.onToggleView("week"));
+document.getElementById("btn-add").addEventListener("click", () => handlers.onAdd());
+document.getElementById("btn-refresh").addEventListener("click", () => handlers.onRefresh());
 
 if (DEMO) {
   state.signedIn = true;
@@ -109,10 +140,10 @@ if (DEMO) {
       state.signedIn = ok;
       if (ok) {
         try { await loadEvents(); }
-        catch { flashError("couldn't load plans — refresh to retry"); }
+        catch { flashError("Couldn't load plans. Reload the page to try again."); }
       }
       paint();
-    }).catch(() => flashError("google sign-in unavailable"));
+    }).catch(() => flashError("Google sign-in isn't working right now. Try again in a few minutes."));
   }
 }
 loadWeather().then(paint);

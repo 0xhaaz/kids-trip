@@ -17,6 +17,35 @@ export function dailySummary(periods, dateStr) {
   };
 }
 
+const WMO_SHORT = [
+  [(c) => c === 0, "Clear"],
+  [(c) => c === 1 || c === 2, "Partly cloudy"],
+  [(c) => c === 3, "Overcast"],
+  [(c) => c === 45 || c === 48, "Fog"],
+  [(c) => c >= 51 && c <= 57, "Drizzle"],
+  [(c) => c >= 61 && c <= 67, "Rain"],
+  [(c) => c >= 71 && c <= 77, "Snow"],
+  [(c) => c >= 80 && c <= 82, "Showers"],
+  [(c) => c === 85 || c === 86, "Snow showers"],
+  [(c) => c >= 95 && c <= 99, "Thunderstorms"],
+];
+
+function wmoShort(code) {
+  return WMO_SHORT.find(([test]) => test(code))?.[1] ?? "Cloudy";
+}
+
+export function modelDailySummary(daily, dateStr) {
+  const idx = daily.time.indexOf(dateStr);
+  if (idx < 0) return null;
+  return {
+    hi: Math.round(daily.temperature_2m_max[idx]),
+    lo: Math.round(daily.temperature_2m_min[idx]),
+    precip: daily.precipitation_probability_max[idx] ?? 0,
+    short: wmoShort(daily.weather_code[idx]),
+    source: "model",
+  };
+}
+
 export function aqiSummary(hourly, dateStr) {
   const idx = hourly.time
     .map((t, i) => (t.startsWith(dateStr) ? i : -1))
@@ -28,23 +57,36 @@ export function aqiSummary(hourly, dateStr) {
   return { aqi, pm25, label, warn, smoke: pm25 > 35 };
 }
 
-export function pollenSummary(dailyInfo, dateStr) {
-  const [y, m, d] = dateStr.split("-").map(Number);
-  const day = dailyInfo.find(
-    (di) => di.date.year === y && di.date.month === m && di.date.day === d,
+export function airnowSummary(forecastItems, obsItems, dateStr, todayStr) {
+  const forecastCandidates = (forecastItems ?? []).filter(
+    (i) => i.DateForecast?.trim() === dateStr && i.AQI >= 0,
   );
-  if (!day) return null;
-  const val = (code) =>
-    day.pollenTypeInfo.find((p) => p.code === code)?.indexInfo?.value ?? 0;
-  const s = { tree: val("TREE"), grass: val("GRASS"), weed: val("WEED") };
-  const [worstName, worstVal] = Object.entries(s).sort((a, b) => b[1] - a[1])[0];
-  const cat = day.pollenTypeInfo.find((p) => p.code === worstName.toUpperCase())
-    ?.indexInfo?.category ?? "";
+  const obsCandidates =
+    dateStr === todayStr ? (obsItems ?? []).filter((i) => i.AQI >= 0) : [];
+  const candidates = [...forecastCandidates, ...obsCandidates];
+  if (candidates.length === 0) return null;
+  const item = candidates.reduce((worst, i) => (i.AQI > worst.AQI ? i : worst));
+  const smoke = candidates.some((i) => i.ParameterName === "PM2.5" && i.AQI > 100);
   return {
-    ...s,
-    worst: `${worstName[0].toUpperCase()}${worstName.slice(1)} ${cat}`.trim(),
-    warn: worstVal >= 4,
+    aqi: item.AQI,
+    label: item.Category.Name,
+    warn: item.Category.Number >= 3,
+    smoke,
+    source: "airnow",
   };
+}
+
+const ICON_RULES = [
+  [/thunder/, "storm"],
+  [/rain|shower|drizzle/, "rain"],
+  [/snow|flurr|sleet|ice/, "snow"],
+  [/fog|haze|smoke/, "fog"],
+  [/sunny|clear|fair/, "sun"],
+];
+
+export function conditionIcon(shortForecast) {
+  const s = (shortForecast ?? "").toLowerCase();
+  return ICON_RULES.find(([re]) => re.test(s))?.[1] ?? "cloud";
 }
 
 export function activeAlerts(features) {

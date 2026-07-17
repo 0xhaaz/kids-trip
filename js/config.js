@@ -1,7 +1,7 @@
 export const CONFIG = {
   calendarId: "c_c851f13e5be81e5e0abc24dc0a7200047107403bbf1cbaf1e048b9784fc437e0@group.calendar.google.com",
   googleClientId: "",   // set in Task 10 after Google Cloud setup
-  pollenApiKey: "",     // set in Task 10 after Google Cloud setup
+  airnowApiKey: "",     // set after AirNow signup
   tripStart: "2026-07-20",
   tripEnd: "2026-08-04",
   campingDates: ["2026-07-22", "2026-07-23", "2026-07-24"],
