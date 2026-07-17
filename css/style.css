@@ -1,0 +1,65 @@
+@font-face {
+  font-family: "Departure Mono";
+  src: url("../fonts/DepartureMono-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --bg: #F5EFE2;
+  --ink: #111111;
+  --warn: #C41E1E;
+  --size-body: 1rem;
+  --size-head: 1.5rem;
+  --space: 0.75rem;
+}
+* { box-sizing: border-box; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Departure Mono", ui-monospace, monospace;
+  font-size: var(--size-body);
+  line-height: 1.45;
+  padding: var(--space);
+  max-width: 64rem;
+  margin-inline: auto;
+}
+h1, h2 { font-size: var(--size-head); text-transform: uppercase; }
+a { color: var(--ink); text-decoration: underline; }
+#topbar {
+  display: flex; flex-wrap: wrap; gap: var(--space);
+  align-items: center; justify-content: space-between;
+  border: 1px solid var(--ink); padding: var(--space);
+  margin-bottom: var(--space);
+}
+button {
+  font: inherit; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--ink); padding: calc(var(--space)/2) var(--space);
+  cursor: pointer;
+}
+button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.card { border: 1px solid var(--ink); padding: var(--space); margin-bottom: var(--space); }
+.card > h2 { margin-bottom: calc(var(--space)/2); }
+.row {
+  display: flex; gap: var(--space); align-items: baseline;
+  border-top: 1px solid var(--ink); padding-block: calc(var(--space)/2);
+}
+.row time { min-width: 5.5ch; font-weight: 700; }
+.wx { display: flex; flex-wrap: wrap; gap: var(--space); text-transform: uppercase; }
+.warn { color: var(--warn); }
+.warn-banner { border: 1px solid var(--warn); color: var(--warn); padding: calc(var(--space)/2); margin-block: calc(var(--space)/2); }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--space); }
+.week .card { min-height: 8rem; margin: 0; }
+@media (max-width: 44rem) { .week { grid-template-columns: 1fr 1fr; } }
+ul.checks { list-style: none; }
+ul.checks li { border-top: 1px solid var(--ink); padding-block: calc(var(--space)/4); }
+ul.checks input { accent-color: var(--ink); width: 1.1rem; height: 1.1rem; }
+details > summary { cursor: pointer; }
+dialog {
+  background: var(--bg); color: var(--ink);
+  border: 1px solid var(--ink); padding: var(--space);
+}
+dialog::backdrop { background: transparent; }
+dialog label { display: block; margin-bottom: calc(var(--space)/2); }
+dialog input, dialog select {
+  font: inherit; background: var(--bg); color: var(--ink);
+  border: 1px solid var(--ink); padding: calc(var(--space)/4); width: 100%;
+}

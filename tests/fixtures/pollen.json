@@ -1,0 +1,8 @@
+{ "dailyInfo": [
+  { "date": {"year": 2026, "month": 7, "day": 20},
+    "pollenTypeInfo": [
+      {"code": "TREE", "indexInfo": {"value": 1, "category": "Very Low"}},
+      {"code": "GRASS", "indexInfo": {"value": 4, "category": "High"}},
+      {"code": "WEED", "indexInfo": {"value": 2, "category": "Low"}}
+    ] }
+] }
