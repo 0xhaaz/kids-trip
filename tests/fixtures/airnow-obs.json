@@ -1,0 +1,4 @@
+[
+  { "DateObserved": "2026-07-20 ", "HourObserved": 14, "ParameterName": "PM2.5", "AQI": 150, "Category": {"Number": 4, "Name": "Unhealthy"} },
+  { "DateObserved": "2026-07-20 ", "HourObserved": 14, "ParameterName": "O3", "AQI": -1, "Category": {"Number": -1, "Name": ""} }
+]

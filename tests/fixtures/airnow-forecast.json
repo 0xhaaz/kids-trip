@@ -1,0 +1,7 @@
+[
+  { "DateForecast": "2026-07-20 ", "ParameterName": "O3", "AQI": 54, "Category": {"Number": 1, "Name": "Good"} },
+  { "DateForecast": "2026-07-20 ", "ParameterName": "PM2.5", "AQI": 110, "Category": {"Number": 4, "Name": "Unhealthy"} },
+  { "DateForecast": "2026-07-20 ", "ParameterName": "PM10", "AQI": -1, "Category": {"Number": -1, "Name": ""} },
+  { "DateForecast": "2026-07-21 ", "ParameterName": "O3", "AQI": 40, "Category": {"Number": 1, "Name": "Good"} },
+  { "DateForecast": "2026-07-22 ", "ParameterName": "O3", "AQI": -1, "Category": {"Number": -1, "Name": ""} }
+]
